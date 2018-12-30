@@ -12,5 +12,5 @@ Here are some examples of using the function (utilizing its plotting function):
 ![Banjo](https://github.com/Zillics/sound_analysis/blob/master/Documentation/adsr_banjo.png)
 ![Trumpet](https://github.com/Zillics/sound_analysis/blob/master/Documentation/adsr_trumpet.png)
 ![Violin](https://github.com/Zillics/sound_analysis/blob/master/Documentation/adsr_violin.png)
-The algorithm is quite simplistic, but it seems robust enough for different instrument types for my prototype application.
+The algorithm is quite simplistic, but it seems robust enough for different instrument types for my prototype application. It analyses the gradient mean amplitude for all harmonic frequencies from the spectrogram and makes decisions of where the start points for sustain and release are based on the maximum and minimum points of this curve as well as rolling variance. For a full understanding of how it works, feel free to look into the get_adsr function.
 ### ARIMA modeling for amplitude over time on each harmonic frequency (TODO)
