@@ -27,7 +27,10 @@ This seems to be a popular method to model periodic time-series data. It takes t
 
 ![ARIMA predictions for a random harmonic frequency](https://github.com/Zillics/sound_analysis/blob/master/Documentation/ARIMA/ARIMA_1/ARIMA_3.png)
 
+After looking into what the ARIMA model actually does, I realized that it is simply repeating the previous samples. This makes it completely useless, and using it for generation is just as good as using the numpy random generation directly. The cause for the problem could be the tiny amount of samples used combined with an unsuitable model causing overfitting. The next step will be to try the Prophet library.
+
 The code: 
+
 `	freqs,amps,freq_idx = get_harmonics(S,freqs,plot=False)
 	plt.ion()
 	for i in range(freq_idx.shape[0]):
