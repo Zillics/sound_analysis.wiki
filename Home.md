@@ -27,5 +27,34 @@ This seems to be a popular method to model periodic time-series data. It takes t
 
 ![ARIMA predictions for a random harmonic frequency](https://github.com/Zillics/sound_analysis/blob/master/Documentation/ARIMA/ARIMA_1/ARIMA_3.png)
 
+The code: 
+`	freqs,amps,freq_idx = get_harmonics(S,freqs,plot=False)
+	plt.ion()
+	for i in range(freq_idx.shape[0]):
+		if(True):
+	        fig, ax_list_ = plt.subplots(3,1)
+		fig.set_size_inches(30,20)
+		S_freq = S[freq_idx[i],:]
+		model_result,mu,arparams,_ = fit_ARIMA(S_freq)
+		model_result.plot_predict(ax=ax_list_[0])
+		ax_list_[0].set_title('ARIMA predictions using statsmodels plot_predict')
+		predictions = predict_ARIMA(S_freq,mu,arparams,d=2)
+		ax_list_[1].plot(S_freq,color='orange',label='Real value')
+		ax_list_[1].plot(np.array(range(9,S_freq.shape[0])),predictions,'b',label='Custom function for ARIMA predictions')
+		ax_list_[1].set_title('ARIMA predictions using custom ARIMA prediction function')
+		ax_list_[1].legend()
+		noise = np.random.rand(S_freq.shape[0])*np.std(S_freq) + S_freq.mean()
+		predictions_2 = predict_ARIMA(noise,mu,arparams,d=2)
+		#model_result.plot_predict(ax)
+		ax_list_[2].plot(np.array(range(9,S_freq.shape[0])),predictions_2,label='Randomly generated samples')
+		ax_list_[2].plot(S_freq,label='Real value')
+		ax_list_[2].set_title('Randomly generated values through ARIMA model')
+		plt.legend()
+		plt.draw()
+		plt.pause(0.001)
+		time.sleep(5)
+		plt.close('all')
+`
+
 ## Prophet library
 TODO
